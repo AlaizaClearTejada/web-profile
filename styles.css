@@ -1,0 +1,49 @@
+:root{--bg:#071022;--card:#0b1220;--accent:#60a5fa;--muted:#94a3b8}
+body{font-family:Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#021020);color:#e6eef6;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.wrap{width:880px;max-width:96%;padding:20px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+.header{display:flex;gap:16px;align-items:center}
+.avatar{width:84px;height:84px;border-radius:12px;object-fit:cover}
+
+/* Avatar box: visible placeholder where you can put a picture */
+.avatar-box{width:84px;height:84px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border:2px dashed rgba(255,255,255,0.03);transition:border-color .18s ease,box-shadow .18s ease}
+.avatar-box img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-box:hover{border-color:var(--accent);box-shadow:0 8px 20px rgba(96,165,250,0.06)}
+h1{margin:0 0 6px}
+p{margin:6px 0;color:var(--muted)}
+.links a{margin-right:12px;color:var(--accent);text-decoration:none}
+.controls{margin:12px 0}
+button{background:linear-gradient(90deg,var(--accent),#7c3aed);border:none;padding:8px 12px;border-radius:8px;color:#022;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.card{background:var(--card);padding:12px;border-radius:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;color:var(--muted);cursor:pointer;user-select:none;transition:transform .18s cubic-bezier(.2,.9,.2,1),box-shadow .18s ease,background-color .18s ease;color:var(--muted);outline:none}
+
+/* make chips keyboard-focusable and provide an animated selected state */
+.chip:focus{box-shadow:0 6px 18px rgba(96,165,250,0.12);transform:translateY(-3px)}
+.chip.selected{background:linear-gradient(90deg,var(--accent),#7c3aed);color:#021020;transform:translateY(-6px) scale(1.03);box-shadow:0 18px 40px rgba(2,6,23,0.45)}
+
+/* short 'pop' animation when toggled on */
+.chip.pop{
+	animation:pop .28s ease both;
+}
+@keyframes pop{
+	0%{transform:scale(.95)}
+	60%{transform:scale(1.06)}
+	100%{transform:scale(1.03)}
+}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.fade{animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Project card styling */
+#projects .project{
+	background:rgba(255,255,255,0.02);
+	padding:12px;
+	border-radius:10px;
+	margin-top:8px;
+	box-shadow:0 8px 22px rgba(2,6,23,0.5);
+	transition:transform .18s ease,box-shadow .18s ease;
+}
+#projects .project:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+#projects .project strong{display:block;margin-bottom:6px;font-size:1.05rem}
+#projects .project a{display:inline-block;margin-top:8px;color:var(--accent);text-decoration:underline}

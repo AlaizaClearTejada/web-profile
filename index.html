@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alaiza Clear M. Tejada — Quick Profile</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <div class="header">
+      </div>
+      <div>
+        <h1 id="name">Hi, I'm Alaiza Clear M. Tejada</h1>
+  <p id="bio">I'm a passionate Front-End Developer and Bachelor of Science in Information Technology student at Cagayan State University – Aparri. I specialize in web development, systems analysis, and cloud fundamentals, combining technical expertise with a creative mindset to craft seamless, responsive, and user-friendly web interfaces.</p>
+        <p class="links"><a id="gh" href="#" target="_blank">GitHub</a><a id="tw" href="#" target="_blank">Twitter</a></p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="load">View Projects</button>
+      <span id="status" style="margin-left:10px;color:var(--muted)">Ready</span>
+    </div>
+
+    <section class="card" id="aboutSection" style="margin-top:12px">
+      <h3>About</h3>
+      <p>I am a BSIT student with experience in HTML, CSS, JavaScript, C# and foundational knowledge in databases, networking, and software development lifecycle. I enjoy building intuitive user interfaces and learning new technologies.</p>
+      <p><strong>Degree:</strong> BS in Information Technology<br>
+      <strong>University:</strong> CSU Aparri<br>
+      <strong>Location:</strong> Aparri, Cagayan, Philippines</p>
+    </section>
+
+    <div class="">
+      <div class="card" id="projectsCard">
+        <h3>Projects</h3>
+        <div id="projects">(no data)</div>
+      </div>
+      <br>
+      <div class="card">
+        <h3>Skills</h3>
+        <div id="skills" class="chips"></div>
+
+        <div class="grid" style="margin-top:12px;font-size:0.9em;color:var(--muted)">
+      <div class="card" id="projectsCard">
+        <h4>Contacts</h4>
+        <div id="Contacts"class="chips">
+        <p>If you'd like to reach me, send an email or connect on LinkedIn.</p>
+        Email:<a href="mailto:martinezvin@gmail.com">martinezvin@gmail.com</a>
+        Phone: <a href="tel:09360585245">09360585245</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const status = document.getElementById('status');
+    const loadBtn = document.getElementById('load');
+    const projectsEl = document.getElementById('projects');
+    const skillsEl = document.getElementById('skills');
+    const nameEl = document.getElementById('name');
+    const bioEl = document.getElementById('bio');
+    const gh = document.getElementById('gh');
+    const tw = document.getElementById('tw');
+
+    async function setStatus(t, err){
+      status.textContent = t;
+      status.style.color = err ? '#ffb4b4' : 'var(--muted)';
+    }
+
+    async function load(){
+      setStatus('Loading...');
+      projectsEl.innerHTML = '';
+      skillsEl.innerHTML = '';
+      try{
+        const res = await fetch('data.json');
+        if(!res.ok) throw new Error(res.status);
+        const d = await res.json();
+        nameEl.textContent = d.name || nameEl.textContent;
+        bioEl.textContent = d.bio || bioEl.textContent;
+        if(d.social){ gh.href = d.social.github || '#'; tw.href = d.social.twitter || '#'; }
+        if(Array.isArray(d.projects)){
+          d.projects.forEach(p=>{
+            const el = document.createElement('div'); el.className='fade project';
+            const h = document.createElement('strong'); h.textContent = p.title; el.appendChild(h);
+            const br = document.createElement('div'); br.textContent = p.description; el.appendChild(br);
+            if(p.link){
+              const a = document.createElement('a');
+              a.href = p.link;
+              // label 'Blog Site' only for blog-related projects; otherwise use a generic 'Visit'
+              a.textContent = (p.title && p.title.toLowerCase().includes('blog')) ? 'Blog Site' : 'Visit';
+              a.target = '_blank';
+              el.appendChild(a);
+            }
+            el.style.marginTop='8px'; projectsEl.appendChild(el);
+          })
+        }
+        if(Array.isArray(d.skills)){
+          d.skills.forEach(s=>{
+            const c = document.createElement('div');
+            c.className = 'chip fade';
+            c.textContent = s;
+            // make chips keyboard-focusable and expose role for accessibility
+            c.setAttribute('tabindex','0');
+            c.setAttribute('role','button');
+            c.setAttribute('aria-pressed','false');
+
+            // toggle selected state on click
+            c.addEventListener('click', ()=>{
+              const now = c.classList.toggle('selected');
+              c.setAttribute('aria-pressed', now ? 'true' : 'false');
+              // briefly add a pop animation class to emphasize the change
+              c.classList.remove('pop');
+              // force reflow to restart the animation
+              void c.offsetWidth;
+              c.classList.add('pop');
+            });
+
+            // allow keyboard activation with Enter or Space
+            c.addEventListener('keydown', (ev)=>{
+              if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); c.click(); }
+            });
+
+            skillsEl.appendChild(c);
+          })
+        }
+        setStatus('Loaded');
+      }catch(e){ console.error(e); setStatus('Failed to load - run a local server', true); }
+    }
+
+    loadBtn.addEventListener('click', load);
+    window.addEventListener('DOMContentLoaded', ()=> setTimeout(load, 250));
+  </script>
+</body>
+</html>

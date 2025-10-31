@@ -1,0 +1,10 @@
+{
+  "name": "Hi, I'm Alaiza Clear M. Tejada",
+  "bio": "A passionate Front-End Developer and Bachelor of Science in Information Technology student at Cagayan State University – Aparri. I specialize in web development, systems analysis, and cloud fundamentals, combining technical expertise with a creative mindset to craft seamless, responsive, and user-friendly web interfaces.",
+  "social": { "github": "https://github.com/octocat", "twitter": "https://twitter.com/example" },
+  "skills": ["HTML","CSS","JavaScript","Responsive Design","Accessibility"],
+  "projects": [
+    {"title":"Farmtastic Web App","description":"A platform for farmers to sell and manage their produce online.","link":""},
+    {"title":"Blog Site","description":"A platform for publishing and managing written content, allowing readers to engage through comments and discussions.","link":"https://example.com"}
+  ]
+}
